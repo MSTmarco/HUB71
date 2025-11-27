@@ -40,13 +40,21 @@
         }
 
         section {
-            min-height: 100vh;
             width: 100vw;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 5rem 4rem 6rem 4rem;
+            padding: 3rem 4rem 3rem 4rem;
             position: relative;
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+        
+        @media screen {
+            section {
+                min-height: 100vh;
+                padding: 5rem 4rem 6rem 4rem;
+            }
         }
 
         .slide-content {
@@ -734,6 +742,36 @@
         html {
             scroll-behavior: smooth;
         }
+
+        /* Print and PDF optimization */
+        @media print {
+            body::before {
+                display: none;
+            }
+            
+            section {
+                page-break-after: always;
+                page-break-inside: avoid;
+                min-height: auto;
+                padding: 2rem 3rem;
+            }
+            
+            .scroll-indicator {
+                display: none;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .slide-content {
+                max-width: 100%;
+            }
+        }
     </style>
 </head>
 <body>
@@ -1383,7 +1421,7 @@
 
                     <div style="background: rgba(47, 72, 142, 0.04); border: 1px solid rgba(47, 72, 142, 0.2); border-radius: 12px; padding: 1.5rem; margin: 2rem 0;">
                         <p style="font-size: 1rem; color: #2F488E; margin-bottom: 0.6rem; font-weight: 500;">Contact</p>
-                        <p style="font-size: 0.9rem; color: #b0b5c8;">marco@vorntec.com</p>
+                        <p style="font-size: 0.9rem; color: #b0b5c8;"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="177a7665747857617865796372743974787a">[email&#160;protected]</a></p>
                     </div>
                 </div>
             </div>
@@ -1396,7 +1434,7 @@
         <div class="scroll-arrow"></div>
     </div>
 
-    <script>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
         // Use Intersection Observer removed - chat is now static
 
         // Hide scroll indicator after first scroll
@@ -1404,12 +1442,4 @@
         window.addEventListener('scroll', () => {
             if (!hasScrolled) {
                 hasScrolled = true;
-                document.querySelector('.scroll-indicator').style.opacity = '0';
-                setTimeout(() => {
-                    document.querySelector('.scroll-indicator').style.display = 'none';
-                }, 300);
-            }
-        });
-    </script>
-</body>
-</html>
+                document.querySelector('.scroll-indicator
